@@ -12,6 +12,8 @@ npm ci
 npm start
 ```
 
+For Expo Go on iPhone, first run `npx expo login --browser` in mobile and sign in with the same Expo account on your phone. On this Mac, double-click Start ValeFit.command to handle sign-in and launch together. Use the new Terminal QR code.
+
 On this Mac dependencies are already installed, so skip npm ci unless restoring the project. Use the same Wi-Fi network on Mac and iPhone. Scan the Terminal QR code with the iPhone Camera and open in a compatible Expo Go client. If Expo Go doesn't support this SDK, use a signed development build. Check that Sunday shows 6,420 steps and tapping Monday changes it to 4,100. No Health permission prompt should appear.
 
 ## Local API
