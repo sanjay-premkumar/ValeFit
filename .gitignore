@@ -9,3 +9,4 @@ __pycache__/
 *.sqlite*
 *.p8
 *.p12
+/mobile/ios/

@@ -1,6 +1,17 @@
 # ValeFit · Be well. Live fit.
 
-Phase 2 is an interactive React Native preview for iPhone. It uses a synthetic week and works without a watch or the Python service.
+Phase 3 adds an optional, read-only HealthKit connection in a native iPhone development build. Expo Go and web keep the interactive sample week. Neither mode needs an Apple Watch or a running backend.
+
+## Apple Health on iPhone
+
+1. For a fresh checkout, install Node 24, Xcode with iOS support and CocoaPods. In mobile run `npm ci` then `npx expo prebuild --platform ios`. The generated ios folder stays local. The maintained Swift source lives in modules/vale-health/ios.
+2. Open `mobile/ios/ValeFit.xcworkspace` in Xcode. Pick the ValeFit target, open Signing & Capabilities and select a development team with HealthKit provisioning. Adjust the bundle identifier in app.json if necessary and regenerate the workspace. Check that HealthKit is listed.
+3. Connect and trust the unlocked iPhone, enable Developer Mode if prompted and choose the phone as the Run destination. Start `Start ValeFit Native.command` on the Mac and run the app in Xcode. Open the development server in ValeFit using the same Wi-Fi network.
+4. In Profile tap **Connect Apple Health**. Select the metrics to share in the system sheet. The application never requests write access. A completed sheet does not prove access.
+5. Compare daily steps, walking + running distance, active energy and flights climbed with Health. Inspect the last seven local calendar dates including the partial current day. Dashes mean missing readings. Query failures are displayed separately. Try Refresh, switching apps and returning, and toggling individual permissions in Health.
+6. Disconnect in Profile to discard in-memory readings and return to sample mode. Revoke access separately in Health. Preferences including step goal and a connection flag persist locally. HealthKit totals are never saved to AsyncStorage, sent to FastAPI or included in logs. There is no background sync.
+
+## Sample screens
 
 - Enter an optional first name, then tap **Explore my week**.
 - **Home** shows Sunday’s activity. Tap the ring for step trends or edit the sample water and sleep totals.
@@ -8,7 +19,7 @@ Phase 2 is an interactive React Native preview for iPhone. It uses a synthetic w
 - **Goals** adjusts targets for all seven days. Targets are examples.
 - **Profile** changes the theme, restores sample values or replays onboarding.
 
-## Preview on iPhone
+## Sample preview in Expo Go
 
 From this directory, run
 
@@ -16,7 +27,7 @@ From this directory, run
 cd mobile
 npm ci
 npx expo login --browser
-npm start
+npm start -- --go
 ```
 
 For Expo Go on iPhone, sign in with the same Expo account on your phone. On this Mac, double-click Start ValeFit.command to handle sign-in and launch together. Use the new Terminal QR code.
@@ -40,5 +51,5 @@ On this Mac the virtual environment is already prepared. Run only the cd and uvi
 
 - Mobile uses React Native, Expo and strict TypeScript. Run `npm run check` and `npx expo export --platform ios` inside mobile. Export verifies bundling only.
 - The app saves demo edits, name and preferences locally using AsyncStorage. Use synthetic values only. The independent FastAPI endpoint GET /health reports service availability. The app makes no API requests.
-- Run `npm test` in mobile with Node 24 to export the web preview and test interactions in jsdom. Check the iOS layout on a physical phone separately. Phase 3 will replace sample readings with an on-device HealthKit adapter in a native build. Missing data should remain distinct from zero. No watch required for the steps feature.
+- Run `npm test` in mobile with Node 24 to export the web preview and test interactions in jsdom. Check the iOS layout on a physical phone separately. The native build reads daily statistics on demand, on foreground and at local midnight. Missing data should remain distinct from zero. No watch required for the steps feature.
 - Keep real health records out of Git, logs and test fixtures. Cloud sync is outside this phase.

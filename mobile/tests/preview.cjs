@@ -53,6 +53,7 @@ async function tap(t, label = false) {
   await tap("Plus", true);
   await tap("Save changes");
   await tap("Profile");
+  getByText(root, /Expo Go and web support sample data only/);
   await tap("Dark");
   const state = JSON.parse(w.localStorage.getItem("valefit.preview.v2"));
   const assert = require("node:assert/strict");
@@ -67,6 +68,7 @@ async function tap(t, label = false) {
   await tap("Save changes");
   getByText(root, "7h 0m");
   await tap("Profile");
+  getByText(root, /Expo Go and web support sample data only/);
   await tap("Restore sample values & goals");
   await tap("Home");
   getByText(root, "80%");

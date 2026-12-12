@@ -1,3 +1,5 @@
+import { useHealth, Connection, Live } from "./src/Health";
+import type { Activity } from "./src/activity";
 import React, { useState, useEffect, useRef } from "react";
 import {
   Animated,
@@ -56,6 +58,8 @@ export default function App() {
 }
 function Main() {
   const inset = useSafeAreaInsets();
+  const health = useHealth();
+  const [activity, choose] = useState<Activity>("Steps");
   const [prefs, set] = useState<Preferences>(defaults),
     [loaded, load] = useState(false),
     [error, warn] = useState(false);
@@ -171,7 +175,7 @@ function Main() {
                   }}
                 >
                   <T color={accent} size={12} bold>
-                    Sample data
+                    {health.live ? "Apple Health" : "Sample data"}
                   </T>
                 </View>
               </View>
@@ -195,7 +199,23 @@ function Main() {
                 {error && (
                   <T>Device storage unavailable. Changes may not persist.</T>
                 )}
-                {tab === "Home" && (
+                {health.live && tab !== "Profile" && (
+                  <Live
+                    health={health}
+                    tab={tab}
+                    goal={goal}
+                    metric={activity}
+                    choose={choose}
+                    open={(m) => {
+                      choose(m);
+                      go("Trends");
+                    }}
+                    edit={() =>
+                      show({ type: "goal", metric: "Steps", value: goal })
+                    }
+                  />
+                )}
+                {!health.live && tab === "Home" && (
                   <>
                     <Tap
                       onPress={() => trends("Steps")}
@@ -314,7 +334,7 @@ function Main() {
                     </Card>
                   </>
                 )}
-                {tab === "Trends" && (
+                {!health.live && tab === "Trends" && (
                   <Trends
                     metric={metric}
                     change={change}
@@ -322,7 +342,7 @@ function Main() {
                     goals={prefs.goals}
                   />
                 )}
-                {tab === "Goals" && (
+                {!health.live && tab === "Goals" && (
                   <>
                     <T color={p.muted}>
                       Tap a daily target to adjust it for this sample week.
@@ -374,6 +394,7 @@ function Main() {
                 )}
                 {tab === "Profile" && (
                   <>
+                    <Connection health={health} />
                     <Card>
                       <T bold>First name</T>
                       <TextInput
@@ -406,23 +427,26 @@ function Main() {
                         <T bold>Privacy & data</T>
                       </View>
                       <T color={p.muted} style={{ lineHeight: 22 }}>
-                        This demo uses sample data. Your preferences and sample
-                        edits stay on this device. Apple Health is disconnected.
+                        {health.live
+                          ? "Activity totals are read on this device only. Disconnecting clears them from this screen. It does not revoke system permissions."
+                          : "Sample edits and preferences stay on your device. No Health readings are displayed."}
                       </T>
-                      <Tap
-                        onPress={() =>
-                          set({
-                            ...prefs,
-                            water: defaults.water,
-                            sleep: defaults.sleep,
-                            goals: defaults.goals,
-                          })
-                        }
-                      >
-                        <T color={accent} bold>
-                          Restore sample values & goals
-                        </T>
-                      </Tap>
+                      {!health.live && (
+                        <Tap
+                          onPress={() =>
+                            set({
+                              ...prefs,
+                              water: defaults.water,
+                              sleep: defaults.sleep,
+                              goals: defaults.goals,
+                            })
+                          }
+                        >
+                          <T color={accent} bold>
+                            Restore sample values & goals
+                          </T>
+                        </Tap>
+                      )}
                     </Card>
                     <Tap
                       onPress={() => {
@@ -435,7 +459,7 @@ function Main() {
                       </T>
                     </Tap>
                     <T color={p.muted} size={13}>
-                      ValeFit 0.2.0 · Preview
+                      ValeFit 0.3.0
                     </T>
                   </>
                 )}

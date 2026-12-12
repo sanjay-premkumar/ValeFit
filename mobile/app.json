@@ -2,8 +2,11 @@
   "expo": {
     "name": "ValeFit",
     "slug": "valefit",
-    "version": "0.2.0",
-    "platforms": ["ios", "web"],
+    "version": "0.3.0",
+    "platforms": [
+      "ios",
+      "web"
+    ],
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
@@ -16,6 +19,16 @@
           "imageWidth": 112
         }
       ]
-    ]
+    ],
+    "ios": {
+      "bundleIdentifier": "com.sanjaypremkumar.valefit",
+      "supportsTablet": false,
+      "entitlements": {
+        "com.apple.developer.healthkit": true
+      },
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "ValeFit reads your steps, walking and running distance, active energy and flights climbed to show daily totals and seven-day trends on this iPhone."
+      }
+    }
   }
 }
