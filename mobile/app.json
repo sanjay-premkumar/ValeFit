@@ -2,9 +2,20 @@
   "expo": {
     "name": "ValeFit",
     "slug": "valefit",
-    "version": "0.1.0",
-    "platforms": ["ios"],
+    "version": "0.2.0",
+    "platforms": ["ios", "web"],
     "orientation": "portrait",
-    "userInterfaceStyle": "light"
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#083e36",
+          "image": "./assets/splash.png",
+          "imageWidth": 112
+        }
+      ]
+    ]
   }
 }

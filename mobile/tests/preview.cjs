@@ -1,0 +1,79 @@
+const { JSDOM } = require("jsdom"),
+  fs = require("fs"),
+  { getByText, getByLabelText, fireEvent } = require("@testing-library/dom");
+const w = new JSDOM('<div id="root"></div>', {
+  url: "http://localhost/",
+  runScripts: "outside-only",
+  pretendToBeVisual: true,
+}).window;
+Object.assign(w, {
+  matchMedia: () => ({
+    matches: false,
+    addListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+  }),
+  ResizeObserver: class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+  TextDecoder,
+  TextEncoder,
+  devicePixelRatio: 3,
+  innerWidth: 402,
+  innerHeight: 874,
+});
+let dir = "dist/_expo/static/js/web/";
+w.eval(fs.readFileSync(dir + fs.readdirSync(dir)[0], "utf8"));
+const root = w.document.body,
+  wait = (n = 75) => new Promise((r) => setTimeout(r, n));
+async function tap(t, label = false) {
+  let node = (label ? getByLabelText : getByText)(root, t);
+  fireEvent.click(node);
+  await wait();
+}
+(async () => {
+  await wait(1400);
+  console.log(root.textContent);
+  fireEvent.change(getByLabelText(root, "First name"), {
+    target: { value: "Sanjay" },
+  });
+  await wait();
+  await tap("Explore my week");
+  console.log(root.textContent);
+  await tap("Edit Water", true);
+  await tap("Plus", true);
+  await tap("Save changes");
+  await tap("View trends");
+  console.log(root.textContent);
+  await tap("Mon");
+  await tap("Goals");
+  await tap("Change Steps goal", true);
+  await tap("Plus", true);
+  await tap("Save changes");
+  await tap("Profile");
+  await tap("Dark");
+  const state = JSON.parse(w.localStorage.getItem("valefit.preview.v2"));
+  const assert = require("node:assert/strict");
+  assert.equal(state.name, "Sanjay");
+  assert.equal(state.theme, "Dark");
+  assert.equal(state.water, 1750);
+  assert.equal(state.goals.Steps, 8500);
+  await tap("Home");
+  getByText(root, "76%");
+  await tap("Edit Sleep", true);
+  await tap("Minus", true);
+  await tap("Save changes");
+  getByText(root, "7h 0m");
+  await tap("Profile");
+  await tap("Restore sample values & goals");
+  await tap("Home");
+  getByText(root, "80%");
+  getByText(root, "7h 15m");
+  console.log("Preview interaction checks passed");
+  w.close();
+})().catch((e) => {
+  console.error(e.message.slice(0, 240));
+  process.exit(1);
+});
