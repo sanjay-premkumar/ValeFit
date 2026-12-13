@@ -1,11 +1,17 @@
 const { JSDOM } = require("jsdom"),
   fs = require("fs"),
   { getByText, getByLabelText, fireEvent } = require("@testing-library/dom");
-const w = new JSDOM('<div id="root"></div>', {
-  url: "http://localhost/",
-  runScripts: "outside-only",
-  pretendToBeVisual: true,
-}).window;
+const portable = process.argv.includes("--portable");
+const w = new JSDOM(
+  portable
+    ? fs.readFileSync("dist/ValeFit.html", "utf8")
+    : '<div id="root"></div>',
+  {
+    url: "http://localhost/",
+    runScripts: "outside-only",
+    pretendToBeVisual: true,
+  },
+).window;
 Object.assign(w, {
   matchMedia: () => ({
     matches: false,
@@ -25,7 +31,11 @@ Object.assign(w, {
   innerHeight: 874,
 });
 let dir = "dist/_expo/static/js/web/";
-w.eval(fs.readFileSync(dir + fs.readdirSync(dir)[0], "utf8"));
+w.eval(
+  portable
+    ? w.document.querySelector("script").textContent
+    : fs.readFileSync(dir + fs.readdirSync(dir)[0], "utf8"),
+);
 const root = w.document.body,
   wait = (n = 75) => new Promise((r) => setTimeout(r, n));
 async function tap(t, label = false) {

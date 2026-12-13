@@ -6,6 +6,7 @@
   "scripts": {
     "start": "expo start",
     "ios": "expo run:ios",
+    "demo": "expo export --platform web && node scripts/demo.mjs",
     "check": "tsc --noEmit",
     "test": "node --test tests/*.mjs && expo export --platform web && node tests/preview.cjs"
   },
