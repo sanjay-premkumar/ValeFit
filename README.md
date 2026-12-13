@@ -1,6 +1,22 @@
 # ValeFit · Be well. Live fit.
 
-Phase 3 adds an optional, read-only HealthKit connection in a native iPhone development build. Expo Go and web keep the interactive sample week. Neither mode needs an Apple Watch or a running backend.
+ValeFit includes an optional, read-only HealthKit connection in a native iPhone development build. Expo Go and web keep the interactive sample week. Neither mode needs an Apple Watch or a running backend.
+
+## Phase 4 · Log
+
+In the native app, tap **Log**. The journal works without Apple Health access. Web and Expo Go use a session-only preview. The installed native app stores manual entries in a SQLite snapshot inside a backup-excluded application support directory. Timer and journal entries should use the native build. No backend is required.
+
+- **Water** offers 150, 250 and 500 ml presets, custom amounts, undo, a daily target, streaks and an optional daily local reminder. Use Prev to log an earlier day. Imported Health water is shown separately because it may overlap with manually logged drinks.
+- **Sleep** records one editable entry per wake date. Use 24-hour times. Subtract time awake and add a subjective rating or notes. The timer records elapsed time in bed. A saved manual entry takes precedence over imported sleep. Apple Health asleep intervals are merged to avoid double counting. Blocks separated by more than 90 minutes count as separate sessions. Stage figures may differ from total sleep if sources overlap or only report unclassified sleep.
+- **Body** saves weight by date and a single height preference. BMI is calculated from these values.
+- Use **7 days** or **30 days** in Water and Sleep to review a rolling window ending on the selected date. Averages exclude missing dates. Tap a bar to open a date.
+- Connect Apple Health in Profile, then select **Log → Apple Health extras → Review sharing**. Choose which data to share. Recent pulse, resting heart rate and HRV appear only if available. This does not install a watchOS app.
+
+### Sleep Focus setup on iPhone
+
+In Shortcuts → Automation add two personal automations. Choose Sleep Focus turning on and run **Start ValeFit sleep window**. Choose Sleep Focus turning off and run **End ValeFit sleep window**. Select Run Immediately if available for each. These actions are compiled into the iPhone build by the local Expo plugin. The app cannot configure personal automations for you.
+
+The latest completed pair under 24 hours is saved in app preferences until reviewed or replaced. Open Log → Sleep and check the wake date, adjust the times, then save or dismiss. Focus timing is a suggestion and does not measure actual sleep. No data is written to Apple Health.
 
 ## Apple Health on iPhone
 

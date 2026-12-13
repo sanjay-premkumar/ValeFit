@@ -10,3 +10,4 @@ __pycache__/
 *.p8
 *.p12
 /mobile/ios/
+.metro-health-check-*

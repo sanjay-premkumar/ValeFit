@@ -10,6 +10,7 @@ import Svg, {
 import { View } from "react-native";
 
 const lines = {
+  Log: "M12 7V17M7 12H17M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12",
   Home: "M3 10 12 3 21 10V20H15V14H9V20H3Z",
   Trends: "M4 19V12M10 19V5M16 19V9M22 19V2",
   Goals: "M21 12A9 9 0 1 1 12 3M17 12A5 5 0 1 1 12 7M12 12 21 3M21 3V7M21 3H17",
@@ -96,7 +97,7 @@ export function Valley() {
         <Defs>
           <LinearGradient id="sky" x1="0" y1="0" x2="0.9" y2="1">
             <Stop offset="0" stopColor="#07372f" />
-            <Stop offset=".54" stopColor="#157969" />
+            <Stop offset="0.54" stopColor="#157969" />
             <Stop offset="1" stopColor="#bbeb97" />
           </LinearGradient>
         </Defs>

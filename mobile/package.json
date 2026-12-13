@@ -1,13 +1,13 @@
 {
   "name": "valefit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
     "ios": "expo run:ios",
     "check": "tsc --noEmit",
-    "test": "node --test tests/activity.mjs && expo export --platform web && node tests/preview.cjs"
+    "test": "node --test tests/*.mjs && expo export --platform web && node tests/preview.cjs"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.2.0",

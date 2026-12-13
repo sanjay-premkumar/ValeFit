@@ -2,7 +2,7 @@
   "expo": {
     "name": "ValeFit",
     "slug": "valefit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "platforms": [
       "ios",
       "web"
@@ -18,7 +18,8 @@
           "image": "./assets/splash.png",
           "imageWidth": 112
         }
-      ]
+      ],
+      "./plugins/sleep.js"
     ],
     "ios": {
       "bundleIdentifier": "com.sanjaypremkumar.valefit",
@@ -27,7 +28,7 @@
         "com.apple.developer.healthkit": true
       },
       "infoPlist": {
-        "NSHealthShareUsageDescription": "ValeFit reads your steps, walking and running distance, active energy and flights climbed to show daily totals and seven-day trends on this iPhone."
+        "NSHealthShareUsageDescription": "ValeFit reads activity for your dashboard. Optional sleep stages, water, heart rate, resting heart rate and heart rate variability help you compare your journal with Apple Health on this iPhone."
       }
     }
   }

@@ -73,6 +73,26 @@ async function tap(t, label = false) {
   await tap("Home");
   getByText(root, "80%");
   getByText(root, "7h 15m");
+  await tap("Log");
+  await tap("+250 ml");
+  getByText(root, "250 ml");
+  await tap("Undo");
+  getByText(root, "0 ml");
+  await tap("30 days");
+  await tap("Sleep");
+  await tap("‹ Prev");
+  await tap("Save sleep");
+  getByText(root, "8h 0m");
+  await tap("Body");
+  for (const [name, value] of [
+    ["Height · cm", "180"],
+    ["Weight · kg", "81"],
+  ]) {
+    fireEvent.change(getByLabelText(root, name), { target: { value } });
+    await wait();
+  }
+  await tap("Save measurement");
+  getByText(root, /BMI · 25.0/);
   console.log("Preview interaction checks passed");
   w.close();
 })().catch((e) => {

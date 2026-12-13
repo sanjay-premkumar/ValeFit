@@ -1,3 +1,4 @@
+import { JournalView } from "./src/JournalView";
 import { useHealth, Connection, Live } from "./src/Health";
 import type { Activity } from "./src/activity";
 import React, { useState, useEffect, useRef } from "react";
@@ -45,7 +46,7 @@ import {
   Preferences,
 } from "./src/data";
 
-const tabs = ["Home", "Trends", "Goals", "Profile"] as const;
+const tabs = ["Home", "Trends", "Log", "Goals", "Profile"] as const;
 type Tab = (typeof tabs)[number];
 const key = "valefit.preview.v2";
 type Edit = { type: "goal" | "log"; metric: Metric; value: number };
@@ -175,7 +176,11 @@ function Main() {
                   }}
                 >
                   <T color={accent} size={12} bold>
-                    {health.live ? "Apple Health" : "Sample data"}
+                    {tab === "Log"
+                      ? "Journal"
+                      : health.live
+                        ? "Apple Health"
+                        : "Sample data"}
                   </T>
                 </View>
               </View>
@@ -199,7 +204,16 @@ function Main() {
                 {error && (
                   <T>Device storage unavailable. Changes may not persist.</T>
                 )}
-                {health.live && tab !== "Profile" && (
+                {tab === "Log" && (
+                  <JournalView
+                    connected={health.live}
+                    goals={prefs.goals}
+                    edit={(m) =>
+                      show({ type: "goal", metric: m, value: prefs.goals[m] })
+                    }
+                  />
+                )}
+                {health.live && tab !== "Log" && tab !== "Profile" && (
                   <Live
                     health={health}
                     tab={tab}
@@ -459,7 +473,7 @@ function Main() {
                       </T>
                     </Tap>
                     <T color={p.muted} size={13}>
-                      ValeFit 0.3.0
+                      ValeFit 0.4.0
                     </T>
                   </>
                 )}
