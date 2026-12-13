@@ -1,3 +1,4 @@
+import { Coach } from "./src/Coach";
 import { JournalView } from "./src/JournalView";
 import { useHealth, Connection, Live } from "./src/Health";
 import type { Activity } from "./src/activity";
@@ -130,7 +131,7 @@ function Main() {
   const accent = p.accent;
   const title =
     tab === "Home" ? (prefs.name ? "Hi, " + prefs.name : "Your day") : tab;
-  const gap = Math.max(0, goal - steps);
+  const [logMode, setLogMode] = useState("Water");
   return (
     <Palette.Provider value={p}>
       <View style={{ flex: 1, backgroundColor: loaded ? p.bg : "#083e36" }}>
@@ -206,6 +207,7 @@ function Main() {
                 )}
                 {tab === "Log" && (
                   <JournalView
+                    initialMode={logMode}
                     connected={health.live}
                     goals={prefs.goals}
                     edit={(m) =>
@@ -325,29 +327,49 @@ function Main() {
                         </Tap>
                       ))}
                     </View>
-                    <Card style={{ backgroundColor: p.soft }}>
-                      <View style={row}>
-                        <Icon name="Coach" color={accent} />
-                        <T bold>ValeFit Coach</T>
-                      </View>
-                      <T style={{ lineHeight: 22 }}>
-                        {gap
-                          ? format("Steps", gap) +
-                            " steps to your sample goal. Want to plan a short walk?"
-                          : "You reached your sample step goal. See how your week compares."}
-                      </T>
-                      <Tap
-                        onPress={() => go(gap ? "Goals" : "Trends")}
-                        style={{ ...row, justifyContent: "flex-start" }}
-                      >
-                        <T bold color={accent}>
-                          {gap ? "Review goals" : "See your week"}
-                        </T>
-                        <Icon name="Arrow" color={accent} size={17} />
-                      </Tap>
-                    </Card>
                   </>
                 )}
+                {tab === "Home" && (
+                  <Coach
+                    key={health.live ? "live" : "sample"}
+                    live={health.live}
+                    week={health.week}
+                    prefs={prefs}
+                    edit={(m) =>
+                      show({ type: "goal", metric: m, value: prefs.goals[m] })
+                    }
+                    open={(m) => {
+                      if (m === "Habits" || (health.live && m !== "Steps")) {
+                        setLogMode(m);
+                        go("Log");
+                      } else {
+                        choose("Steps");
+                        trends(m);
+                      }
+                    }}
+                  />
+                )}
+                {health.live &&
+                  tab === "Goals" &&
+                  (["Water", "Sleep"] as const).map((m) => (
+                    <Tap
+                      key={m}
+                      label={"Change " + m + " goal"}
+                      onPress={() =>
+                        show({ type: "goal", metric: m, value: prefs.goals[m] })
+                      }
+                    >
+                      <Card>
+                        <View style={between}>
+                          <Chip name={m} />
+                          <T bold>{m}</T>
+                          <T color={accent} bold>
+                            {format(m, prefs.goals[m])} ›
+                          </T>
+                        </View>
+                      </Card>
+                    </Tap>
+                  ))}
                 {!health.live && tab === "Trends" && (
                   <Trends
                     metric={metric}
@@ -473,7 +495,7 @@ function Main() {
                       </T>
                     </Tap>
                     <T color={p.muted} size={13}>
-                      ValeFit 0.4.0
+                      ValeFit 0.8.0
                     </T>
                   </>
                 )}
@@ -505,7 +527,10 @@ function Main() {
                   <Tap
                     key={t}
                     label={t}
-                    onPress={() => go(t)}
+                    onPress={() => {
+                      setLogMode("Water");
+                      go(t);
+                    }}
                     selected={tab === t}
                     style={{
                       ...center,

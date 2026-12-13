@@ -2,6 +2,31 @@
 
 ValeFit includes an optional, read-only HealthKit connection in a native iPhone development build. Expo Go and web keep the interactive sample week. Neither mode needs an Apple Watch or a running backend.
 
+## ValeFit 0.8.0
+
+### Phase 5 · Coach
+
+On Home, select Steps, Water or Sleep. Coach compares recorded days with your current targets. With fewer than three recorded days it focuses on collecting data. After that, it distinguishes all days met, at least half met and fewer than half met. Tips are deterministic routine suggestions. They do not diagnose conditions or prescribe targets.
+
+Python defines these rules once in `backend/coach.py`. Run `cd backend && .venv/bin/python coach.py` after editing the rules and commit the generated mobile/src/coach.json. The mobile app uses this offline copy for all 108 possible metric and count combinations. The API exposes the same logic for independent testing. The phone sends no data to it.
+
+### Phase 6 · Weekly review
+
+Scroll down Home. Each row runs oldest to newest. Green marks a day at goal, amber marks a recorded day below target and grey marks a gap. Tap a row to change the Coach metric. Averages skip missing days and include today in progress. Changing a goal recalculates the week. In live mode steps come from HealthKit, water from the journal, and sleep from saved nights with optional Apple Health fallback. Sample Home uses the separate demo week.
+
+### Phase 7 · Habits
+
+Open Log → Habits or use the shortcut below Weekly review. Check off a routine, tap again to undo, or use Prev to correct an earlier date. A streak counts consecutive check-ins ending on the selected day or the preceding day. Check-ins use the journal store and never add water, steps or sleep readings.
+
+### Phase 8 · Verification and release preparation
+
+The GitHub Actions workflow runs the API suite, rule parity, TypeScript, logic tests, web interactions and iOS bundle export on push or pull request. To check a development build on an iPhone before distribution:
+
+- Check Profile for 0.8.0. Compare the seven days with Health, including a day without readings.
+- Change a goal, check the report and restore the target. Check off a habit, reopen the app and undo it.
+- After the overnight automation runs, review the pending window under Log → Sleep. Adjust and save. Verify one night appears in the report.
+- Verify a signed release build on device and review privacy disclosures before submitting. The workflow does not sign or publish the app.
+
 ## Phase 4 · Log
 
 In the native app, tap **Log**. The journal works without Apple Health access. Web and Expo Go use a session-only preview. The installed native app stores manual entries in a SQLite snapshot inside a backup-excluded application support directory. Timer and journal entries should use the native build. No backend is required.
@@ -14,9 +39,9 @@ In the native app, tap **Log**. The journal works without Apple Health access. W
 
 ### Sleep Focus setup on iPhone
 
-In Shortcuts → Automation add two personal automations. Choose Sleep Focus turning on and run **Start ValeFit sleep window**. Choose Sleep Focus turning off and run **End ValeFit sleep window**. Select Run Immediately if available for each. These actions are compiled into the iPhone build by the local Expo plugin. The app cannot configure personal automations for you.
+In Shortcuts → Automation add two personal automations. Choose Sleep → Bedtime Begins and run **Start ValeFit sleep window**. Choose Sleep → Waking Up and run **End ValeFit sleep window**. Select Run Immediately if available for each. These actions are compiled into the iPhone build by the local Expo plugin. The app cannot configure personal automations for you.
 
-The latest completed pair under 24 hours is saved in app preferences until reviewed or replaced. Open Log → Sleep and check the wake date, adjust the times, then save or dismiss. Focus timing is a suggestion and does not measure actual sleep. No data is written to Apple Health.
+The latest completed pair under 24 hours is saved in app preferences until reviewed or replaced. Open Log → Sleep and check the wake date, adjust the times, then save or dismiss. Scheduled timing is a suggestion and does not measure actual sleep. No data is written to Apple Health.
 
 ## Apple Health on iPhone
 
@@ -61,7 +86,13 @@ python3 -m venv .venv
 .venv/bin/python -m uvicorn main:app --reload
 ```
 
-On this Mac the virtual environment is already prepared. Run only the cd and uvicorn lines. Open [API docs](http://127.0.0.1:8000/docs). In another terminal run `cd backend && .venv/bin/python -m unittest` from the project root. The test expects the server on port 8000.
+On this Mac the virtual environment is already prepared. Run only the cd and uvicorn lines. Open [API docs](http://127.0.0.1:8000/docs). In another terminal run `cd backend && .venv/bin/python -m unittest` from the project root. Tests use the ASGI app directly and need no server. Try a synthetic request with the local server running:
+
+```sh
+curl -X POST http://127.0.0.1:8000/v1/insights -H 'Content-Type: application/json' -d '{"metric":"Steps","recorded":6,"met":4}'
+```
+
+Expect state `repeat` and a tip. Invalid counts and additional fields return HTTP 422. Keep this development service on loopback.
 
 ## Design and checks
 

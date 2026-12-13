@@ -7,6 +7,7 @@ export type Night = {
   note: string;
 };
 export type Book = {
+  checks?: import("./report").Checks;
   water: { at: number; ml: number }[];
   nights: Record<string, Night>;
   timer?: number;
@@ -89,4 +90,23 @@ export function streak(b: Book, t: number, target: number) {
     count++;
   }
   return count;
+}
+
+// Manual water only. Imported drinks may duplicate entries from this journal.
+export function weeklyJournal(
+  dates: string[],
+  book: Book | null,
+  imported: Record<string, number>,
+) {
+  const drinks = new Map<string, number>();
+  for (const entry of book?.water ?? []) {
+    const key = dateKey(entry.at);
+    drinks.set(key, (drinks.get(key) ?? 0) + entry.ml);
+  }
+  return {
+    Water: dates.map((key) => drinks.get(key)),
+    Sleep: dates.map((key) =>
+      book?.nights[key] ? duration(book.nights[key]) : imported[key],
+    ),
+  };
 }

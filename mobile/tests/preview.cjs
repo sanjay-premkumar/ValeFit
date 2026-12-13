@@ -42,6 +42,18 @@ async function tap(t, label = false) {
   await wait();
   await tap("Explore my week");
   console.log(root.textContent);
+  getByText(root, "Weekly review");
+  getByText(root, "1 of 7 recorded days on target");
+  await tap("Review Sleep", true);
+  getByText(root, /Compare bedtime/);
+  await tap("Check in on habits →");
+  await tap("Complete Plan a walk", true);
+  getByText(root, "1 day in a row");
+  await tap("Home");
+  await tap("Check in on habits →");
+  await tap("Undo Plan a walk", true);
+  getByText(root, "0 / 3");
+  await tap("Home");
   await tap("Edit Water", true);
   await tap("Plus", true);
   await tap("Save changes");

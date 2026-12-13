@@ -1,3 +1,4 @@
+import { Habits } from "./Habits";
 import React, { useState, useContext, useEffect, useRef } from "react";
 import { View, TextInput, AppState, Platform } from "react-native";
 import { requireOptionalNativeModule } from "expo";
@@ -45,7 +46,7 @@ const mod =
 const api = mod?.journal ? mod : null;
 const demo = blank();
 const types = ["Sleep", "Water", "Pulse", "Resting", "HRV"];
-function read() {
+export function readJournal() {
   try {
     return { ...blank(), ...(api ? JSON.parse(api.journal()) : demo) } as Book;
   } catch {
@@ -55,23 +56,28 @@ function read() {
 function fieldLabel(key: string, unit: string) {
   return key + " · " + unit;
 }
+export async function importedSleep() {
+  return sleepHistory(api ? await api.samples("Sleep") : []);
+}
 type Props = {
+  initialMode: string;
   connected: boolean;
   goals: Preferences["goals"];
   edit: (m: "Water" | "Sleep") => void;
 };
 export function JournalView(props: Props) {
-  const [initial, setInitial] = useState(read);
+  const [initial, setInitial] = useState(readJournal);
   if (!initial)
     return (
       <Card>
         <T>Journal locked. Unlock your iPhone and retry.</T>
-        <Button text="Retry" onPress={() => setInitial(read())} />
+        <Button text="Retry" onPress={() => setInitial(readJournal())} />
       </Card>
     );
   return <Journal {...props} initial={initial} />;
 }
 function Journal({
+  initialMode,
   connected,
   goals,
   edit,
@@ -100,7 +106,7 @@ function Journal({
     ),
     [source, put] = useState<Record<string, Reading[]>>({}),
     [status, report] = useState(""),
-    [mode, view] = useState("Water");
+    [mode, view] = useState(initialMode);
   const date = offset(now, -back),
     k = dateKey(date),
     night = book.nights[k],
@@ -351,13 +357,20 @@ function Journal({
         </Tap>
       </View>
       <Choices
-        items={["Water", "Sleep", "Body"]}
+        items={["Water", "Sleep", "Body", "Habits"]}
         current={mode}
         change={(s) => {
           view(s);
           say("");
         }}
       />
+      {mode === "Habits" && (
+        <Habits
+          date={date}
+          checks={book.checks ?? {}}
+          save={(checks) => save({ checks })}
+        />
+      )}
       {notice && (
         <T color={p.accent} bold>
           {notice}
@@ -557,7 +570,7 @@ function Journal({
             ))}
         </Card>
       )}
-      {mode !== "Body" && (
+      {(mode === "Water" || mode === "Sleep") && (
         <Card>
           <T bold size={19}>
             {mode} history

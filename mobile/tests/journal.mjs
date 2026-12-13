@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   dateKey,
+  weeklyJournal,
   blank,
   waterDay,
   streak,
@@ -37,4 +38,32 @@ test("water totals stay on their local dates and streaks respect gaps", () => {
   assert.equal(waterDay(b, dateKey(now)), 250);
   assert.equal(streak(b, now, 500), 1);
   assert.equal(streak(b, now, 250), 2);
+});
+
+test("weekly coach uses wake date, gives edits priority and preserves missing days", () => {
+  const book = blank(),
+    key = dateKey(now),
+    previous = dateKey(offset(now, -1));
+  book.water = [
+    { at: now, ml: 250 },
+    { at: now, ml: 150 },
+  ];
+  book.nights[key] = {
+    start: now - 3600000,
+    end: now,
+    awake: 5,
+    note: "",
+    rating: 2,
+  };
+  assert.deepEqual(
+    weeklyJournal([previous, key], book, { [key]: 123, [previous]: 430 }),
+    {
+      Water: [undefined, 400],
+      Sleep: [430, 55],
+    },
+  );
+  assert.deepEqual(weeklyJournal([key], null, {}), {
+    Water: [undefined],
+    Sleep: [undefined],
+  });
 });

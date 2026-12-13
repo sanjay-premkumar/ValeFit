@@ -1,0 +1,488 @@
+{
+  "Steps": [
+    [
+      {
+        "state": "start",
+        "tip": "Check step access in Profile and carry your iPhone on your next walk."
+      }
+    ],
+    [
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      }
+    ],
+    [
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "plan",
+        "tip": "Pick a familiar route and choose a time that fits your day."
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Think back to a day you met your goal. Which part of that routine could you repeat?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ]
+  ],
+  "Water": [
+    [
+      {
+        "state": "start",
+        "tip": "Log a drink after your next meal to start your water history."
+      }
+    ],
+    [
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      }
+    ],
+    [
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "plan",
+        "tip": "Try logging drinks as you go. A missing entry can make a day look low."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "repeat",
+        "tip": "Keep the logging cue that worked best this week, like finishing lunch."
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ]
+  ],
+  "Sleep": [
+    [
+      {
+        "state": "start",
+        "tip": "Review your last sleep window in Log and adjust it before saving."
+      }
+    ],
+    [
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      }
+    ],
+    [
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      },
+      {
+        "state": "building",
+        "tip": "Collect at least three days before comparing your routine."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ],
+    [
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "plan",
+        "tip": "Compare bedtime and wake time on two nights. Pick one part of your routine to keep consistent."
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "repeat",
+        "tip": "Look at a night you rated highly. What helped you wind down?"
+      },
+      {
+        "state": "steady",
+        "tip": "You reached your target on every recorded day. Keep it if it still suits you."
+      }
+    ]
+  ]
+}

@@ -2,7 +2,7 @@
   "expo": {
     "name": "ValeFit",
     "slug": "valefit",
-    "version": "0.4.0",
+    "version": "0.8.0",
     "platforms": [
       "ios",
       "web"
