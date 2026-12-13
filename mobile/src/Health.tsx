@@ -14,6 +14,7 @@ import {
   Reader,
   Week,
   readWeek,
+  noActivityToday,
   display,
 } from "./activity";
 import {
@@ -247,9 +248,12 @@ export function Live({
           {activities.some((m) => w.values[m] === null) && (
             <T>Some queries failed. Unlock your phone and refresh.</T>
           )}
-          {activities.some(
-            (m) => w.values[m]?.[6] === undefined && w.values[m] !== null,
-          ) && <T color={p.muted}>{empty}</T>}
+          {noActivityToday(w) && (
+            <T color={p.muted}>
+              No activity readings today. Check sharing for ValeFit in Apple Health
+              or try refreshing later.
+            </T>
+          )}
         </>
       )}
       {tab === "Goals" && (

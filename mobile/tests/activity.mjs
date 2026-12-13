@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { display, readWeek } from "../src/activity.ts";
+import { display, readWeek, noActivityToday } from "../src/activity.ts";
 process.env.TZ = "America/New_York";
 const at = new Date(2026, 2, 11, 13).getTime();
 const days = Array.from({ length: 7 }, (_, i) => ({
@@ -42,4 +42,17 @@ test("unreadable data never becomes sample activity", async () => {
   assert.ok(w.values.Steps.every((x) => x === undefined));
   assert.equal(display("Distance", 3.141), "3.14 km");
   assert.equal(display("Energy", 123.2), "123 kcal");
+});
+test("Home only shows the empty notice when all four queries succeed without readings today", async () => {
+  const empty = days.map(({ start }) => ({ start }));
+  const week = await readWeek({
+    totals: async (metric) => metric === "Flights" ? empty : days,
+  }, at);
+  assert.equal(noActivityToday(week), false);
+  for (const values of Object.values(week.values)) values[6] = undefined;
+  assert.equal(noActivityToday(week), true);
+  week.values.Steps[6] = 0;
+  assert.equal(noActivityToday(week), false);
+  week.values.Steps = null;
+  assert.equal(noActivityToday(week), false);
 });

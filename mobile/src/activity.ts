@@ -49,3 +49,11 @@ export async function readWeek(reader: Reader, at: number) {
   };
 }
 export type Week = Awaited<ReturnType<typeof readWeek>>;
+
+// A failed query has its own message. Zero is a valid reading.
+export function noActivityToday(week: Week) {
+  return activities.every((metric) => {
+    const readings = week.values[metric];
+    return readings !== null && readings[6] === undefined;
+  });
+}
