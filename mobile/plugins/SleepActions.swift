@@ -29,3 +29,20 @@ struct EndValeFitNight: AppIntent {
     return .result()
   }
 }
+
+struct ValeFitShortcuts: AppShortcutsProvider {
+  static var appShortcuts: [AppShortcut] {
+    AppShortcut(
+      intent: StartValeFitNight(),
+      phrases: ["Start my sleep window in \(.applicationName)"],
+      shortTitle: "Start ValeFit sleep window",
+      systemImageName: "moon.stars.fill"
+    )
+    AppShortcut(
+      intent: EndValeFitNight(),
+      phrases: ["End my sleep window in \(.applicationName)"],
+      shortTitle: "End ValeFit sleep window",
+      systemImageName: "sunrise.fill"
+    )
+  }
+}
